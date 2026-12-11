@@ -1,0 +1,55 @@
+{
+  "receipt_version": "2.0.0",
+  "node_id": "mini-node",
+  "hostname": "mini-node",
+  "overlay_ipv4": "100.64.0.16",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "system": {
+    "os_name": "Arch-based Linux",
+    "kernel": "<kernel-release>",
+    "architecture": "x86_64",
+    "root_filesystem": "btrfs",
+    "bootloader": "<bootloader>"
+  },
+  "user_account": {
+    "username": "user",
+    "uid": 1000,
+    "home": "/home/user"
+  },
+  "storage_preservation_verification": {
+    "other_os_partitions_modified": false,
+    "notes": "List partitions by device path only; UUIDs are not needed in a receipt."
+  },
+  "runtime_stack": {
+    "gateway_version": "0.3.1-native",
+    "gateway_root": "/home/user/.local/share/new4/gateway",
+    "gateway_service": "new4-realmdoor.service (active/running)",
+    "gateway_port": 47847
+  },
+  "ssh_service": {
+    "sshd_status": "active (running)",
+    "authorized_identities_verified": [
+      "new4-fabric-hub@workstation",
+      "new4-fabric-health@workstation"
+    ]
+  },
+  "mcp_stdio_validation": {
+    "handshake": "PASS",
+    "protocol_version": "2025-11-25",
+    "server_name": "new4-realmdoor-mini-node",
+    "tools_listed_count": 20,
+    "tools_execution_tested": [
+      { "tool": "new4_node", "status": "PASS", "result_ok": true },
+      { "tool": "new4_shell_exec", "status": "PASS", "operation_id": "hub-to-node-verify-01", "exit_code": 0 }
+    ]
+  },
+  "fabric_mesh_status": {
+    "hub": "workstation",
+    "router_version": "0.4.0-fabric",
+    "nodes": {
+      "workstation": { "reachable": true, "transport": "local" },
+      "mini-node": { "reachable": true, "transport": "ssh", "overlay_ipv4": "100.64.0.16" },
+      "console-node": { "reachable": true, "transport": "ssh", "overlay_ipv4": "100.64.0.15" }
+    }
+  }
+}
